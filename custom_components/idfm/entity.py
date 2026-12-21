@@ -54,11 +54,3 @@ class IDFMEntity(CoordinatorEntity):
         """Return the attribution."""
         static = "[" + ", ".join(IDFM_DB_SOURCES.values()) + "]"
         return f"Static Data: {static} under {IDFM_DB_LICENCE}: {IDFM_DB_LICENCE_LINK} - API provided by PRIM: {IDFM_API_LINK} under {IDFM_API_LICENCE}: {IDFM_API_LICENCE_LINK}"
-
-    @property
-    def device_state_attributes(self):
-        """Return the state attributes."""
-        return {
-            "id": str(self.coordinator.data.get("id")),
-            "integration": DOMAIN,
-        }
