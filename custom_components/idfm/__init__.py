@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
-from homeassistant.core_config import Config, HomeAssistant
+from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
@@ -32,11 +32,6 @@ SCAN_INTERVAL = timedelta(minutes=3)
 PLATFORMS = [Platform.BINARY_SENSOR, Platform.CALENDAR, Platform.SENSOR]
 
 _LOGGER: logging.Logger = logging.getLogger(__package__)
-
-
-async def async_setup(hass: HomeAssistant, config: Config):
-    """Set up this integration using YAML is not supported."""
-    return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
@@ -133,7 +128,7 @@ class IDFMDataUpdateCoordinator(DataUpdateCoordinator):
                     self.stop_area_id, self.destination, self.direction, self.line_id
                 )
                 # Filter past schedules
-                utcd = datetime.utcnow().replace(tzinfo=timezone.utc)
+                utcd = datetime.now(timezone.utc)
                 sorted_tr = sorted(
                     filter(
                         lambda x: (x.schedule is not None and x.schedule > utcd), tr
